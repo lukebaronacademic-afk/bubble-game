@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://cvcxuq7mag6il"]
+
+[ext_resource type="Script" path="res://Scripts/gel_bubble.gd" id="1_e3fti"]
+[ext_resource type="Texture2D" uid="uid://ujum4mtlcrsk" path="res://Assets/Soap game-20250126T163145Z-001/Soap game/Untitled_Artwork 5.png" id="2_q4hff"]
+[ext_resource type="Texture2D" uid="uid://b5x4kbgrftpsy" path="res://Assets/Soap game-20250126T163145Z-001/Soap game/Untitled_Artwork 4.png" id="3_2hlnf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tp15f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_q4hff")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2hlnf")
+}],
+"loop": true,
+"name": &"pop",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vkgg6"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vvu8"]
+
+[node name="gel_bubble" type="Area2D"]
+z_index = 1
+script = ExtResource("1_e3fti")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_tp15f")
+
+[node name="TimeToPop" type="Timer" parent="."]
+wait_time = 0.9
+
+[node name="BubbleHitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vkgg6")
+
+[node name="Pop" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pop"]
+shape = SubResource("CircleShape2D_1vvu8")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="timeout" from="TimeToPop" to="." method="_on_time_to_pop_timeout"]

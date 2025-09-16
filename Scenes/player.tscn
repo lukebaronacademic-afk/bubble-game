@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbj1hy4gutfs0"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_oip0e"]
+[ext_resource type="Texture2D" uid="uid://impaqtxujxat" path="res://Assets/Soap game-20250126T163145Z-001/Soap game/Untitled_Artwork 6.png" id="2_07evj"]
+[ext_resource type="PackedScene" uid="uid://crhpmuh0g2xu4" path="res://Scenes/heart_gui.tscn" id="3_fa04w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lhjdr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_07evj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jgw46"]
+radius = 46.0
+height = 128.0
+
+[node name="Player" type="Area2D"]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_oip0e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.564516, 0.564516)
+sprite_frames = SubResource("SpriteFrames_lhjdr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_jgw46")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HeartsContainer" type="HBoxContainer" parent="HUD"]
+custom_minimum_size = Vector2(100, 30)
+offset_left = 30.0
+offset_top = 24.0
+offset_right = 188.0
+offset_bottom = 74.0
+metadata/_edit_group_ = true
+
+[node name="HeartGui" parent="HUD/HeartsContainer" instance=ExtResource("3_fa04w")]
+layout_mode = 2
+
+[node name="HeartGui2" parent="HUD/HeartsContainer" instance=ExtResource("3_fa04w")]
+layout_mode = 2
+
+[node name="HeartGui3" parent="HUD/HeartsContainer" instance=ExtResource("3_fa04w")]
+layout_mode = 2
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

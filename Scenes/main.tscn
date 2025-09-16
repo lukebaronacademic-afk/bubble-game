@@ -1,0 +1,77 @@
+[gd_scene load_steps=8 format=3 uid="uid://ctd5k3qtp5a3t"]
+
+[ext_resource type="Script" path="res://Scripts/main.gd" id="1_4tpsd"]
+[ext_resource type="PackedScene" uid="uid://cbj1hy4gutfs0" path="res://Scenes/player.tscn" id="1_gdbqq"]
+[ext_resource type="PackedScene" uid="uid://dlp8rgelqvkpy" path="res://Scenes/bar_soap.tscn" id="2_0nfda"]
+[ext_resource type="PackedScene" uid="uid://b4nvjbp8plkfq" path="res://Scenes/enemy.tscn" id="3_bue34"]
+[ext_resource type="PackedScene" uid="uid://c0fymr306dtrd" path="res://Scenes/gel_soap.tscn" id="5_fyf1a"]
+[ext_resource type="Texture2D" uid="uid://cuso6f7l8i066" path="res://Assets/Soap game-20250126T163145Z-001/Soap game/Untitled_Artwork - Copy.png" id="6_eydrp"]
+
+[sub_resource type="Curve2D" id="Curve2D_6g1y3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 60, 9, 0, 0, 0, 0, 1993, 15, 0, 0, 0, 0, 1977, 1081, 0, 0, 0, 0, 67, 1059, 0, 0, 0, 0, 60, 9)
+}
+point_count = 5
+
+[node name="Main" type="Node"]
+script = ExtResource("1_4tpsd")
+mob_scene = ExtResource("3_bue34")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+show_behind_parent = true
+position = Vector2(2025.5, 2034.5)
+scale = Vector2(1.06775, 1.06775)
+texture = ExtResource("6_eydrp")
+
+[node name="Player" parent="." instance=ExtResource("1_gdbqq")]
+position = Vector2(961, 542)
+
+[node name="bar_soap" parent="Player" instance=ExtResource("2_0nfda")]
+scale = Vector2(0.3, 0.3)
+
+[node name="GelSoap" parent="Player" instance=ExtResource("5_fyf1a")]
+
+[node name="MobPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_6g1y3")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+position = Vector2(60, 9)
+rotation = 0.00310397
+
+[node name="MobTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Timer" type="Timer" parent="CanvasLayer"]
+autostart = true
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.5
+offset_right = 28.5
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 100
+text = "0"
+
+[node name="Label2" type="Label" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.5
+offset_top = -11.5
+offset_right = 43.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 150
+text = "Game Over"
+
+[connection signal="died" from="Player" to="." method="_on_player_died"]
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/Timer" to="." method="_on_timer_timeout"]

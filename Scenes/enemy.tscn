@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://b4nvjbp8plkfq"]
+
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="1_nmeu2"]
+[ext_resource type="Texture2D" uid="uid://bej03v5jdjx8y" path="res://Assets/Soap game-20250126T163145Z-001/Soap game/Untitled_Artwork 3.png" id="2_ovfew"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fcoan"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ovfew")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qdigu"]
+radius = 95.0474
+
+[node name="Enemy" type="Area2D"]
+script = ExtResource("1_nmeu2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(0.763333, 0.763333)
+sprite_frames = SubResource("SpriteFrames_fcoan")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_qdigu")
+
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
